@@ -1,0 +1,178 @@
+{
+ "primary_metric": "decision_accuracy_at_0_5",
+ "direction": "max",
+ "metric_labels": {
+  "rejection_accuracy_at_0_5": "Précision de rejet (listes sans réponse, seuil 0,5)",
+  "acceptance_rate_answerable_at_0_5": "Taux d'acceptation (listes avec réponse, seuil 0,5)",
+  "decision_accuracy_at_0_5": "Précision de décision (seuil 0,5)",
+  "ndcg_at_10": "nDCG@10 (listes avec réponse)",
+  "expected_calibration_error": "Erreur de calibration (ECE)",
+  "latency_ms_per_pair": "Latence par paire (ms)"
+ },
+ "dataset": {
+  "name": "manu/fquad2_test",
+  "config": "default",
+  "split": "test",
+  "n_examples": 104
+ },
+ "approaches": [
+  {
+   "name": "bge-reranker-v2-m3",
+   "role": "reference",
+   "metrics": {
+    "rejection_accuracy_at_0_5": 0.5,
+    "acceptance_rate_answerable_at_0_5": 0.8846153846153846,
+    "decision_accuracy_at_0_5": 0.6923076923076923,
+    "ndcg_at_10": 1.0,
+    "expected_calibration_error": 0.13353141653560496,
+    "latency_ms_per_pair": 778.7045428365459
+   },
+   "ci95": {
+    "rejection_accuracy_at_0_5": [
+     0.3695652173913043,
+     0.64
+    ],
+    "acceptance_rate_answerable_at_0_5": [
+     0.7872340425531915,
+     0.9629629629629629
+    ],
+    "decision_accuracy_at_0_5": [
+     0.6057692307692307,
+     0.7788461538461539
+    ],
+    "ndcg_at_10": [
+     1.0,
+     1.0
+    ],
+    "expected_calibration_error": [
+     0.09976369281209305,
+     0.1835072921280086
+    ],
+    "latency_ms_per_pair": [
+     769.4569722451974,
+     788.1872761514502
+    ]
+   },
+   "latency_ms": {
+    "p50": 808.3,
+    "p95": 842.72
+   },
+   "notes": "BAAI/bge-reranker-v2-m3 @ 953dc6f6f8 ; XLMRobertaForSequenceClassification, torch.float32 sur cpu, attention sdpa ; seuil 0.5 ; 2.0 candidats par liste ; MAX_TOKENS 256 (passages coupés : non pertinent 37.8%, pertinent 34.6%) ; 104 questions évaluées"
+  },
+  {
+   "name": "Qwen3-Reranker-0.6B",
+   "role": "reference",
+   "metrics": {
+    "rejection_accuracy_at_0_5": 0.4230769230769231,
+    "acceptance_rate_answerable_at_0_5": 0.8269230769230769,
+    "decision_accuracy_at_0_5": 0.625,
+    "ndcg_at_10": 0.9929024952609896,
+    "expected_calibration_error": 0.16057890175173223,
+    "latency_ms_per_pair": 1312.1754352019254
+   },
+   "ci95": {
+    "rejection_accuracy_at_0_5": [
+     0.2978723404255319,
+     0.56
+    ],
+    "acceptance_rate_answerable_at_0_5": [
+     0.723404255319149,
+     0.9245283018867925
+    ],
+    "decision_accuracy_at_0_5": [
+     0.5384615384615384,
+     0.7115384615384616
+    ],
+    "ndcg_at_10": [
+     0.9787074857829687,
+     1.0
+    ],
+    "expected_calibration_error": [
+     0.11420016277425087,
+     0.21578958644931573
+    ],
+    "latency_ms_per_pair": [
+     1307.798339436301,
+     1316.8295398707949
+    ]
+   },
+   "latency_ms": {
+    "p50": 1306.94,
+    "p95": 1383.43
+   },
+   "notes": "Qwen/Qwen3-Reranker-0.6B @ e61197ed45 ; Qwen3ForCausalLM, torch.float32 sur cpu, attention sdpa ; seuil 0.5 ; 2.0 candidats par liste ; MAX_TOKENS 256 (passages coupés : non pertinent 78.8%, pertinent 76.9%) ; 104 questions évaluées"
+  },
+  {
+   "name": "Instinct-Reranker-0.8B",
+   "role": "new",
+   "metrics": {
+    "rejection_accuracy_at_0_5": 0.5192307692307693,
+    "acceptance_rate_answerable_at_0_5": 0.8461538461538461,
+    "decision_accuracy_at_0_5": 0.6826923076923077,
+    "ndcg_at_10": 1.0,
+    "expected_calibration_error": 0.12512983022238938,
+    "latency_ms_per_pair": 1582.6003599903866
+   },
+   "ci95": {
+    "rejection_accuracy_at_0_5": [
+     0.3877551020408163,
+     0.660377358490566
+    ],
+    "acceptance_rate_answerable_at_0_5": [
+     0.7358490566037735,
+     0.9387755102040817
+    ],
+    "decision_accuracy_at_0_5": [
+     0.5961538461538461,
+     0.7692307692307693
+    ],
+    "ndcg_at_10": [
+     1.0,
+     1.0
+    ],
+    "expected_calibration_error": [
+     0.08660875190728874,
+     0.17067684394365085
+    ],
+    "latency_ms_per_pair": [
+     1577.64482600421,
+     1587.4644392037278
+    ]
+   },
+   "latency_ms": {
+    "p50": 1583.57,
+    "p95": 1662.01
+   },
+   "notes": "srpone/zoowork-instinct-reranker-0.8b @ ca19763f16 ; Qwen3_5ForConditionalGeneration, torch.float32 sur cpu, attention sdpa ; seuil 0.5 ; 2.0 candidats par liste ; MAX_TOKENS 256 (passages coupés : non pertinent 67.9%, pertinent 65.4%) ; 104 questions évaluées"
+  }
+ ],
+ "phase": "public",
+ "scale": "reduced",
+ "seed": 42,
+ "date": "2026-12-03T03:17:29+00:00",
+ "environment": {
+  "python": "3.12.16",
+  "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.41",
+  "cpu": 4,
+  "ram_gb": 15.6,
+  "device": "cpu",
+  "gpu": null,
+  "scale": "reduced",
+  "versions": {
+   "torch": "2.15.0+cpu",
+   "transformers": "5.25.1",
+   "datasets": "5.2.0",
+   "sentence-transformers": "6.3.0",
+   "scikit-learn": "1.9.1",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "openai": "3.62.2",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
